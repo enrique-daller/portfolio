@@ -1,0 +1,121 @@
+public class Intervalo {
+
+    private double extremoInferior;
+    private double extremoSuperior;
+
+    public Intervalo() {
+        this(0.0, 0.0);
+    }
+
+    public Intervalo(double extremoInferior, double extremoSuperior) {
+        this.extremoInferior = extremoInferior;
+        this.extremoSuperior = extremoSuperior;
+    }
+
+    public Intervalo(double extremoSuperior) {
+        this(0.0, extremoSuperior);
+    }
+
+    public Intervalo(Intervalo i) {
+        this(i.extremoInferior, i.extremoSuperior);
+    }
+
+    public Intervalo(double extremoInferior, int longitud) {
+        this(extremoInferior, extremoInferior + longitud);
+    }
+
+    public String toString() {
+        return "[" + this.extremoInferior + "," + this.extremoSuperior + "]";
+    }
+
+    //    Calcular la longitud del intervalo
+    public double longitud() {
+        return this.extremoSuperior - this.extremoInferior;
+    }
+
+    public boolean igual(Intervalo intervalo) {
+        return this.extremoInferior == intervalo.extremoInferior
+                && this.extremoSuperior == intervalo.extremoSuperior;
+    }
+
+    public boolean distinto(Intervalo intervalo) {
+        return !this.igual(intervalo);
+    }
+
+    public void desplazar(double desplazamiento) {
+        this.extremoInferior = this.extremoInferior + desplazamiento;
+        this.extremoSuperior = this.extremoSuperior + desplazamiento;
+    }
+
+    // desplaza el intervalo al origen de coordenadas
+    public void desplazar() {
+        this.desplazar(-this.extremoInferior);
+    }
+
+    public boolean incluye(double punto) {
+        return this.extremoInferior <= punto && punto <= this.extremoSuperior;
+    }
+
+    // Si un intervalo incluye a otro
+    public boolean incluye(Intervalo intervalo) {
+        return this.incluye(intervalo.extremoInferior)
+                && this.incluye(intervalo.extremoSuperior);
+    }
+
+    public Intervalo union(Intervalo intervalo) {
+        double extremoInferior;
+        double extremoSuperior;
+
+        if (this.incluye(intervalo.extremoInferior))
+            extremoInferior = this.extremoInferior;
+        else
+            extremoInferior = intervalo.extremoInferior;
+
+        if (this.incluye(intervalo.extremoSuperior))
+            extremoSuperior = this.extremoSuperior;
+        else
+            extremoSuperior = intervalo.extremoSuperior;
+        return new Intervalo(extremoInferior, extremoSuperior);
+    }
+
+    public Intervalo interseccion(Intervalo i) {
+        Intervalo result = null;
+
+        if (this.incluye(i))
+            result = new Intervalo(i);
+        else if (i.incluye(this))
+            result = new Intervalo(this);
+        else if (this.incluye(i.extremoInferior))
+            result = new Intervalo(i.extremoInferior, this.extremoSuperior);
+        else if (i.incluye(this.extremoInferior))
+            result = new Intervalo(this.extremoInferior, i.extremoSuperior);
+
+        return result;
+    }
+
+    public static void main(String[] args) {
+        Intervalo i1 = new Intervalo(2.0, 3.0);
+        Intervalo i2 = new Intervalo(i1);
+        Intervalo i3 = new Intervalo();
+        Intervalo i4 = new Intervalo(5);
+        Intervalo i5 = new Intervalo(2.0, 4);
+
+        System.out.println("i1: " + i1);
+        System.out.println("i2: " + i2);
+        System.out.println("i3: " + i3);
+        System.out.println("i4: " + i4);
+        System.out.println("i5: " + i5);
+
+        System.out.println("longitud i5: " + i5.longitud());
+
+        if (i5.incluye(i4)) {
+            System.out.println(i5 +" incluye al intervalo "+i2);
+        }
+        else {
+            System.out.println(i5 +" NO incluye al intervalo "+i2);
+        }
+
+    }
+
+} // Fin de la clase Intervalo
+
